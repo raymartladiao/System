@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5eee5">
+<title>FLASHFRAME — Photobooth</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%23e56d55%22/%3E%3Crect%20x%3D%2213%22%20y%3D%229%22%20width%3D%2238%22%20height%3D%2246%22%20rx%3D%224%22%20fill%3D%22%23fffaf4%22/%3E%3Crect%20x%3D%2217%22%20y%3D%2213%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%222%22%20fill%3D%22%23542d38%22/%3E%3Cpolygon%20points%3D%2235%2C15%2025%2C30%2031%2C30%2028%2C42%2040%2C26%2034%2C26%22%20fill%3D%22%23ffd27a%22/%3E%3Crect%20x%3D%2221%22%20y%3D%2247%22%20width%3D%2222%22%20height%3D%223%22%20rx%3D%221.5%22%20fill%3D%22%23e56d55%22/%3E%3C/svg%3E">
+<script>try{var m=localStorage.getItem('ff-mode')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.mode=m}catch(e){document.documentElement.dataset.mode='light'}</script>
+<style>
+:root{--ink:#28211e;--paper:#f5eee5;--card:#fffaf4;--muted:#887d73;--coral:#e56d55;--line:#e7d9cb;--wine:#542d38}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,serif}button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1200px;margin:auto;padding:26px 5vw 60px}.top{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:18px;font:bold 13px Arial;letter-spacing:.15em}.top span{color:var(--coral)}.creator{display:block;margin-top:7px;color:var(--muted);font:10px Arial;letter-spacing:.08em;text-align:right}.marquee{overflow:hidden;border-bottom:1px solid var(--line);padding:9px 0;font:10px Arial;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap}.mtrack{display:flex;width:max-content;animation:mq 22s linear infinite}.mset{display:flex}.mset span{padding:0 22px}.marquee:hover .mtrack{animation-play-state:paused}@keyframes mq{to{transform:translateX(-50%)}}.mset span{font-weight:700;color:transparent;background:linear-gradient(110deg,var(--muted) 0,var(--muted) 38%,#ffd27a 47%,#fff 50%,var(--coral) 54%,var(--muted) 64%,var(--muted) 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;animation:shine 2.4s linear infinite;filter:drop-shadow(0 0 3px rgba(229,109,85,.45))}@keyframes shine{to{background-position:-250% 0}}@media(prefers-reduced-motion:reduce){.mtrack,.mset span{animation:none}.mset span{color:var(--muted);background:none;filter:none}}.hero{padding:40px 0 28px}.eyebrow,.step,.field label{font:10px Arial;letter-spacing:.16em;text-transform:uppercase;color:var(--coral)}h1{font-size:clamp(42px,6vw,72px);line-height:.95;letter-spacing:-.05em;margin:12px 0}.hero p{font:14px/1.6 Arial;color:var(--muted);max-width:450px}.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:start}.panel{background:var(--card);border:1px solid var(--line);padding:21px;border-radius:5px}.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.panelhead h2{font-size:20px;margin:0}
+.camera{aspect-ratio:4/3;background:#211d1b;display:grid;place-items:center;position:relative;color:#fff;border-radius:3px;overflow:hidden}.camera video{width:100%;height:100%;object-fit:cover;display:none}.placeholder{text-align:center;font:13px/1.6 Arial;color:#d7c7b9}.placeholder strong{display:block;color:#fff}.live{display:none;position:absolute;top:12px;left:12px;background:var(--coral);padding:6px 9px;font:10px Arial}
+.guide{position:absolute;inset:0;pointer-events:none;display:none;background:linear-gradient(#fff6 0 0) 33.33% 0/1px 100% no-repeat,linear-gradient(#fff6 0 0) 66.66% 0/1px 100% no-repeat,linear-gradient(#fff6 0 0) 0 33.33%/100% 1px no-repeat,linear-gradient(#fff6 0 0) 0 66.66%/100% 1px no-repeat}.guide i{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border:2px solid #fffc;border-radius:50%}.guide i:after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;background:#fffc;border-radius:50%}.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .35s}.flash.on{opacity:.85;transition:none}
+.controls,.exportrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.btn{border:1px solid var(--line);background:#fffaf4;padding:11px 13px;border-radius:3px;font:700 11px Arial;color:var(--ink)}.primary{background:var(--coral);border-color:var(--coral);color:#fff}.dark{background:var(--wine);border-color:var(--wine);color:#fff}.btn:disabled{opacity:.4;cursor:not-allowed}.btn.sel{outline:2px solid var(--coral)}.filelabel input{display:none}.hint,.status{font:11px/1.5 Arial;color:var(--muted);margin-top:10px}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}.shot{aspect-ratio:3/4;background:#eee2d6;border:1px dashed #d7c6b7;position:relative;overflow:hidden;display:grid;place-items:center;color:#a99a8c;font:10px Arial}.shot canvas{width:100%;height:100%;display:block}.shot.has{border:2px solid transparent;cursor:pointer}.shot.active{border-color:var(--coral)}.shot .x{position:absolute;right:4px;top:4px;border:0;border-radius:50%;background:#fff;width:20px;height:20px;line-height:1}.shot b{position:absolute;left:4px;bottom:4px;background:#000a;color:#fff;font:9px Arial;padding:2px 5px;border-radius:2px}
+.adjust{margin-top:14px;border:1px solid var(--line);background:#fff;border-radius:4px;padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}.adjust h3{grid-column:1/-1;margin:0;font:bold 11px Arial;letter-spacing:.12em;color:var(--coral);text-transform:uppercase}.adjust label{font:11px Arial;color:var(--muted);display:block}.adjust input[type=range]{width:100%;accent-color:var(--coral)}.adjust .row{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.settings{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.field label{display:block;margin-bottom:7px;color:var(--muted)}.field input,.field select{width:100%;padding:10px;border:1px solid var(--line);background:#fff;border-radius:3px;font:12px Arial}.field.wide{grid-column:1/-1}.previewwrap{background:#e9ded2;padding:18px;min-height:280px;display:flex;justify-content:center;align-items:center}.previewwrap canvas{max-width:100%;max-height:560px;height:auto;box-shadow:0 8px 24px #37251e25}.empty{text-align:center;font:12px/1.6 Arial;color:var(--muted)}.exportrow .btn{flex:1}.footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font:10px Arial;color:var(--muted);display:flex;justify-content:space-between}.footer button{border:0;background:none;text-decoration:underline;color:var(--wine)}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.shell{padding:18px 4vw 40px}}@media(max-width:430px){.panel{padding:14px}.footer{gap:12px;flex-direction:column}.controls .btn{flex:1}.exportrow{flex-direction:column}.settings,.adjust{grid-template-columns:1fr}}
+
+body,.panel,.btn,.field input,.field select,.adjust{transition:background .25s,color .25s,border-color .25s}
+.mode{margin-left:16px;align-self:flex-start;white-space:nowrap}.top small{margin-left:auto}
+[data-mode=dark]{color-scheme:dark;--ink:#f3e9df;--paper:#171312;--card:#211c1a;--muted:#a89b8f;--line:#3a312c;--wine:#7a3f52}
+[data-mode=dark] .btn:not(.primary):not(.dark){background:#2a2321}
+[data-mode=dark] .field input,[data-mode=dark] .field select,[data-mode=dark] .adjust{background:#2a2321;color:var(--ink)}
+[data-mode=dark] .shot{background:#2a2321;border-color:#4a3f38;color:#7d7066}
+[data-mode=dark] .previewwrap{background:#14100f}
+[data-mode=dark] .footer button{color:#e6a17e}
+.cd{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;pointer-events:none;color:#fff;text-shadow:0 2px 16px #0009}.cd b{font:bold 130px/1 Georgia}.cd span{font:bold 20px Arial;background:#0008;padding:7px 16px;border-radius:20px}@keyframes pop{from{transform:scale(1.6);opacity:.2}to{transform:scale(1);opacity:1}}
+#fs{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:999;transition:opacity .25s}
+.marquee.rev{border-bottom:0;border-top:1px solid var(--line);margin-top:14px}.marquee.rev .mtrack{animation-direction:reverse}
+.brand{display:flex;align-items:center;gap:10px}.brand svg{flex:none}
+#lc{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#211d1b}.camera{max-height:85vh;margin-inline:auto}
+</style>
+</head>
+<body><div id="fs"></div><div class="shell">
+<header class="top"><div class="brand"><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#e56d55"/><rect x="13" y="9" width="38" height="46" rx="4" fill="#fffaf4"/><rect x="17" y="13" width="30" height="30" rx="2" fill="#542d38"/><polygon points="35,15 25,30 31,30 28,42 40,26 34,26" fill="#ffd27a"/><rect x="21" y="47" width="22" height="3" rx="1.5" fill="#e56d55"/></svg><div>FLASH<span>FRAME</span></div></div> <small>A LITTLE BOOTH FOR BIG MEMORIES</small><button class="btn mode" id="mode" type="button"></button></header>
+<div class="marquee" aria-label="Develop by Raymart Dela Cruz Ladiao"><div class="mtrack" aria-hidden="true"><div class="mset"><span>Develop by Raymart Dela Cruz Ladiao</span><span>✳</span><span>Develop by Raymart Dela Cruz Ladiao</span><span>✳</span><span>Develop by Raymart Dela Cruz Ladiao</span><span>✳</span><span>Develop by Raymart Dela Cruz Ladiao</span><span>✳</span></div><div class="mset"><span>Develop by Raymart Dela Cruz Ladiao</span><span>✳</span><span>Develop by Raymart Dela Cruz Ladiao</span><span>✳</span><span>Develop by Raymart Dela Cruz Ladiao</span><span>✳</span><span>Develop by Raymart Dela Cruz Ladiao</span><span>✳</span></div></div></div>
+<section class="hero"><div class="eyebrow">PRINT YOUR MOMENTS</div><h1>Strike a pose.<br><i>Keep the feeling.</i></h1><p>Take selfies, make a photo strip, and turn your favorite moments into a keepsake PDF.</p></section>
+<main class="layout">
+<section class="panel">
+<div class="panelhead"><h2>01 / The booth</h2><span class="step">CAPTURE STUDIO</span></div>
+<div class="camera" id="cam"><video id="video" autoplay playsinline muted></video><canvas id="lc" style="display:none"></canvas><div class="placeholder" id="placeholder">▣<strong>Ready when you are.</strong>Start your camera or upload photos to begin.</div><div class="guide" id="guide"><i></i></div><div class="live" id="live">● LIVE VIEW</div><div class="flash" id="flash"></div><div class="cd" id="cd"><b id="cdn"></b></div></div>
+<div class="controls"><button class="btn dark" id="start">◎ Start camera</button><button class="btn primary" id="capture" disabled>Take photo</button><button class="btn primary" id="abtn" disabled>▶ Auto booth</button><select class="btn" id="timer" aria-label="Countdown seconds"><option value="3">3s timer</option><option value="5">5s timer</option><option value="10">10s timer</option></select><button class="btn sel" id="fbtn" type="button">⚡ Flash: On</button><button class="btn" id="flip" disabled>⇄ Front / Back</button><button class="btn sel" id="vbtn" type="button">▦ Live strip view</button><button class="btn sel" id="gbtn">⌖ Center guide</button><label class="btn filelabel">↑ Upload photos<input id="upload" type="file" accept="image/*" multiple></label><button class="btn" id="stop" disabled>Stop camera</button></div>
+<p class="hint">Camera access requires HTTPS or localhost. Photos stay in your browser and are not uploaded to a server. The center guide helps you line up your face in the middle of the frame.</p>
+<div class="panelhead" style="margin-top:22px"><h2>Snapshots</h2><span class="step" id="cnt">0 / 4 PHOTOS</span></div>
+<div class="field" style="max-width:220px"><label for="num">Photos per print</label><select id="num"><option value="4">4 photos</option><option value="8">8 photos</option></select></div>
+<div class="shots" id="shots"></div>
+<div class="adjust" id="adjust" hidden>
+<h3 id="adjtitle">Adjust photo</h3>
+<div><label>Zoom <span id="vz"></span></label><input type="range" id="az" min="1" max="3" step="0.05" value="1"></div>
+<div><label>Brightness <span id="vb"></span></label><input type="range" id="ab" min="60" max="150" step="1" value="100"></div>
+<div><label>Move left / right</label><input type="range" id="ax" min="-1" max="1" step="0.02" value="0"></div>
+<div><label>Move up / down</label><input type="range" id="ay" min="-1" max="1" step="0.02" value="0"></div>
+<div class="row"><label><input type="checkbox" id="am"> Mirror</label><button class="btn" id="mleft">◀ Earlier</button><button class="btn" id="mright">Later ▶</button><button class="btn" id="areset">Reset</button></div>
+</div>
+</section>
+<section class="panel">
+<div class="panelhead"><h2>02 / Make it yours</h2><span class="step">STRIP DESIGN</span></div>
+<div class="settings">
+<div class="field"><label for="layout">Photo layout</label><select id="layout"><option value="strip">Classic photo strip</option><option value="film">Film reel strip</option><option value="double">Double strip</option><option value="grid">Square grid</option><option value="wide">Wide row</option><option value="postcard">Postcard stack</option><option value="polaroid">Polaroid scatter</option><option value="hero">Hero + mini shots</option></select></div>
+<div class="field"><label for="theme">Frame style (<span id="tcount"></span> designs)</label><select id="theme"></select></div>
+<div class="field"><label for="caption">Caption</label><input id="caption" maxlength="32" placeholder="best day ever"></div>
+
+
+</div>
+<div class="panelhead"><h2>03 / Your keepsake</h2><span class="step">LIVE PREVIEW</span></div>
+<div class="previewwrap" id="previewwrap"><div class="empty">Your photobooth design appears here.<br>Take or upload at least one photo ✳</div></div>
+<div class="exportrow"><button class="btn dark" id="pdf" disabled>↓ Export PDF</button><button class="btn" id="png" disabled>Download PNG</button></div>
+<div class="status" id="status" role="status">Add a photo to get started.</div>
+</section></main>
+<footer class="footer"><span>FLASHFRAME PHOTOBOOTH · MADE FOR THE MOMENTS</span><span>YOUR PHOTOS STAY YOURS · <button id="clear">Clear session</button></span></footer>
+<div class="marquee rev" aria-label="Developed by Raymart Dela Cruz Ladiao"><div class="mtrack" aria-hidden="true"><div class="mset"><span>Developed by Raymart Dela Cruz Ladiao</span><span>✦</span><span>Developed by Raymart Dela Cruz Ladiao</span><span>✦</span><span>Developed by Raymart Dela Cruz Ladiao</span><span>✦</span><span>Developed by Raymart Dela Cruz Ladiao</span><span>✦</span></div><div class="mset"><span>Developed by Raymart Dela Cruz Ladiao</span><span>✦</span><span>Developed by Raymart Dela Cruz Ladiao</span><span>✦</span><span>Developed by Raymart Dela Cruz Ladiao</span><span>✦</span><span>Developed by Raymart Dela Cruz Ladiao</span><span>✦</span></div></div></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),video=$('video'),photos=[];
+let stream=null,artwork=null,facing='user',sel=-1,manual=false,lastMin='',raf=0,max=4,ratio=4/3,auto=false,ac=null,flashOn=true,torchOn=false,stripView=true,looping=false,lastT=0,lc=$('lc');
+
+/* ---------- 56 frame styles: [name,bg,ink,accent,pattern] ---------- */
+const A=['Sunday','Cherry','Midnight','Soft','Peach','Ocean','Lilac','Golden','Mocha','Neon','Cotton','Forest','Sunset','Berry','Mint','Ivory','Coral','Slate','Rose','Lemon','Denim'];
+const N=['Cream','Pop','Film','Sage','Fizz','Breeze','Haze','Hour','Latte','Night','Candy','Moss','Glow','Jam','Dew'];
+const PAT=['plain','dots','stripes','border','double','confetti','snow','candy cane','lights','stars','holly'];
+const themes=[['Sunday Cream','#fff8ef','#302622','#df765e',3],['Cherry Pop','#f8dce0','#542d38','#b64d67',1],['Midnight Film','#24201f','#fff3e8','#e6a17e',4],['Soft Sage','#e4ebe0','#29382f','#718c75',2]];
+for(let i=4;i<56;i++){const h=(i*37)%360,t=i%3,nm=A[i%A.length]+' '+N[(i*7)%N.length];
+ themes.push(t==0?[nm,`hsl(${h},45%,92%)`,`hsl(${h},35%,18%)`,`hsl(${h},60%,50%)`,i%6]:t==1?[nm,`hsl(${h},25%,14%)`,`hsl(${h},40%,92%)`,`hsl(${(h+20)%360},70%,65%)`,i%6]:[nm,`hsl(${h},60%,55%)`,'#ffffff',`hsl(${(h+40)%360},90%,88%)`,i%6])}
+const xmas=[['Santa Red','#b3202a','#ffffff','#ffe28a',6],['Evergreen Lights','#17452f','#fff6e5','#e8b84a',8],['Candy Cane','#fff6f0','#9c1c26','#d6303a',7],['Winter Night','#14213d','#eef6ff','#9fd3ff',6],['Holly Jolly','#f3ead8','#1f4d36','#c1272d',10],['Gingerbread','#8a5a3c','#fff3dc','#ffd9a0',9],['Silent Night','#0f1b2d','#f5e7b2','#f5c842',9],['Frosty','#e6f3fb','#1d3b57','#4aa3d8',6],['Mistletoe','#eaf3e4','#234d2b','#c8283a',10],['Golden Noel','#2a0f14','#ffe9b0','#e0b341',8],['Peppermint Pop','#ffe3e6','#8f1d2c','#e63946',7],['Aurora Christmas','#0b2a2f','#e6fff6','#7ef0c8',6]],XN=xmas.length;
+themes.unshift(...xmas);
+const g1=document.createElement('optgroup'),g2=document.createElement('optgroup');g1.label='🎄 Christmas';g2.label='More styles';
+themes.forEach((t,i)=>{const o=document.createElement('option');o.value=i;o.textContent=(i+1)+'. '+t[0]+' · '+PAT[t[4]];(i<XN?g1:g2).append(o)});$('theme').append(g1,g2);
+$('tcount').textContent=themes.length;
+
+/* ---------- date/time: always automatic (current time) ---------- */
+const fmt=()=>new Date().toLocaleString(undefined,{year:'numeric',month:'long',day:'numeric',hour:'numeric',minute:'2-digit'});
+lastMin=fmt();setInterval(()=>{const n=fmt();if(n!==lastMin){lastMin=n;sched()}},1000);
+
+function setMode(m,save){document.documentElement.dataset.mode=m;$('mode').textContent=m==='dark'?'☀ Light mode':'☾ Dark mode';document.querySelector('meta[name=theme-color]').content=m==='dark'?'#171312':'#f5eee5';if(save)try{localStorage.setItem('ff-mode',m)}catch(e){}}
+$('mode').onclick=()=>setMode(document.documentElement.dataset.mode==='dark'?'light':'dark',true);setMode(document.documentElement.dataset.mode,false);
+function say(s){$('status').textContent=s}
+
+/* ---------- camera ---------- */
+function stop(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;video.style.display='none';$('placeholder').style.display='block';$('live').style.display='none';$('guide').style.display='none';$('start').disabled=false;$('capture').disabled=true;$('stop').disabled=true;$('flip').disabled=true;$('abtn').disabled=true;auto=false;applyView()}
+async function start(){if(stream)stream.getTracks().forEach(t=>t.stop());try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facing}},audio:false});video.srcObject=stream;video.style.transform=facing==='user'?'scaleX(-1)':'none';video.style.display='block';$('placeholder').style.display='none';$('live').style.display='block';$('live').textContent='● LIVE · '+(facing==='user'?'FRONT':'BACK');$('guide').style.display=$('gbtn').classList.contains('sel')?'block':'none';$('start').disabled=true;$('capture').disabled=false;$('stop').disabled=false;$('flip').disabled=false;$('abtn').disabled=false;applyView();say('Camera ready. Smile!')}catch(e){stream=null;say('Camera unavailable. Allow access or upload photos instead.')}}
+$('flip').onclick=()=>{facing=facing==='user'?'environment':'user';say('Switching to '+(facing==='user'?'front':'back')+' camera…');start()};
+$('gbtn').onclick=()=>{$('gbtn').classList.toggle('sel');applyView()};
+$('start').onclick=start;$('stop').onclick=stop;
+async function fire(){const f=$('fs');f.style.transition='none';f.style.opacity=1;const tr=stream&&stream.getVideoTracks()[0];try{if(tr&&tr.getCapabilities&&tr.getCapabilities().torch){await tr.applyConstraints({advanced:[{torch:true}]});torchOn=true}}catch(e){}await new Promise(r=>setTimeout(r,340))}
+function unfire(){setTimeout(()=>{const f=$('fs');f.style.transition='opacity .25s';f.style.opacity=0},120);const tr=stream&&stream.getVideoTracks()[0];if(torchOn&&tr){torchOn=false;tr.applyConstraints({advanced:[{torch:false}]}).catch(()=>{})}}
+$('fbtn').onclick=()=>{flashOn=!flashOn;$('fbtn').classList.toggle('sel',flashOn);$('fbtn').textContent='⚡ Flash: '+(flashOn?'On':'Off')};
+async function shoot(){if(!video.videoWidth)return;if(flashOn)await fire();const vw=video.videoWidth,vh=video.videoHeight;let sw=vw,sh=vw/ratio;if(sh>vh){sh=vh;sw=vh*ratio}const c=document.createElement('canvas');c.width=Math.round(sw);c.height=Math.round(sh);const x=c.getContext('2d');if(facing==='user'){x.translate(c.width,0);x.scale(-1,1)}x.drawImage(video,(vw-sw)/2,(vh-sh)/2,sw,sh,0,0,c.width,c.height);const f=$('flash');f.classList.add('on');setTimeout(()=>f.classList.remove('on'),60);add(c.toDataURL('image/jpeg',.92));if(flashOn)unfire()}
+$('capture').onclick=shoot;
+$('upload').onchange=e=>{[...e.target.files].forEach(f=>{if(f.type.startsWith('image/')){const r=new FileReader();r.onload=()=>add(r.result);r.readAsDataURL(f)}});e.target.value=''};
+
+/* ---------- photos ---------- */
+function add(src){if(photos.length>=max){say('Maximum '+max+' photos. Remove one to add another.');return}const im=new Image();im.onload=()=>{if(photos.length>=max)return;photos.push({im,z:1,x:0,y:0,b:100,m:false});sel=photos.length-1;render();say('Photo added: '+photos.length+' of '+max)};im.src=src}
+function draw(ctx,p,x,y,w,h){const im=p.im,s=Math.max(w/im.width,h/im.height)*p.z,sw=w/s,sh=h/s,sx=(im.width-sw)/2*(1+p.x),sy=(im.height-sh)/2*(1+p.y);ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();if(p.m){ctx.translate(x+w/2,0);ctx.scale(-1,1);ctx.translate(-(x+w/2),0)}ctx.filter='brightness('+p.b+'%)';ctx.drawImage(im,sx,sy,sw,sh,x,y,w,h);ctx.restore()}
+function slotRatio(i){const{L}=plan($('layout').value,max),l=L[Math.min(i,L.length-1)];return l.w/l.h}
+function thumb(p,i){const r=slotRatio(i),c=document.createElement('canvas');c.width=240;c.height=Math.round(240/r);draw(c.getContext('2d'),p,0,0,c.width,c.height);return c}
+function fit(){const{L,W,H}=plan($('layout').value,max),l=L[Math.min(photos.length,L.length-1)];ratio=l.w/l.h;$('cam').style.aspectRatio=(stream&&stripView)?W+' / '+H:l.w+' / '+l.h}
+/* live strip view: the camera feed is drawn straight into the next slot of the real strip design */
+function slot(ctx,i,x,y,w,h){if(i===photos.length&&stream&&video.videoWidth){const vw=video.videoWidth,vh=video.videoHeight,s=Math.max(w/vw,h/vh),sw=w/s,sh=h/s;ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();if(facing==='user'){ctx.translate(x+w/2,0);ctx.scale(-1,1);ctx.translate(-(x+w/2),0)}ctx.drawImage(video,(vw-sw)/2,(vh-sh)/2,sw,sh,x,y,w,h);ctx.restore()}else{ctx.fillStyle='#3a312c';ctx.fillRect(x,y,w,h);ctx.fillStyle='rgba(255,255,255,.4)';ctx.font='bold 40px Arial';ctx.textAlign='center';ctx.fillText(i+1,x+w/2,y+h/2+14)}}
+function loop(t){if(!(stream&&stripView)){looping=false;return}if(t-lastT>60){lastT=t;design(lc)}requestAnimationFrame(loop)}
+function applyView(){const on=!!stream&&stripView;video.style.display=stream?'block':'none';video.style.opacity=on?0:1;video.style.position=on?'absolute':'static';video.style.inset='0';lc.style.display=on?'block':'none';$('guide').style.display=stream&&!stripView&&$('gbtn').classList.contains('sel')?'block':'none';fit();if(on&&!looping){looping=true;requestAnimationFrame(loop)}}
+$('vbtn').onclick=()=>{stripView=!stripView;$('vbtn').classList.toggle('sel',stripView);applyView()};
+function render(){$('cnt').textContent=photos.length+' / '+max+' PHOTOS';const S=$('shots');S.innerHTML='';for(let i=0;i<max;i++){const d=document.createElement('div');d.className='shot';d.style.aspectRatio=slotRatio(i);const p=photos[i];if(p){d.classList.add('has');if(i===sel)d.classList.add('active');d.append(thumb(p,i));const n=document.createElement('b');n.textContent=i+1;d.append(n);const b=document.createElement('button');b.className='x';b.textContent='×';b.onclick=e=>{e.stopPropagation();photos.splice(i,1);sel=Math.min(sel,photos.length-1);render()};d.append(b);d.onclick=()=>{sel=i;render()}}else d.textContent='PHOTO '+String(i+1).padStart(2,'0');S.append(d)}fit();syncAdjust();sched()}
+function syncAdjust(){const p=photos[sel];$('adjust').hidden=!p;if(!p)return;$('adjtitle').textContent='Adjust photo '+(sel+1);$('az').value=p.z;$('ax').value=p.x;$('ay').value=p.y;$('ab').value=p.b;$('am').checked=p.m;$('vz').textContent=p.z.toFixed(2)+'×';$('vb').textContent=p.b+'%'}
+function adj(){const p=photos[sel];if(!p)return;p.z=+$('az').value;p.x=+$('ax').value;p.y=+$('ay').value;p.b=+$('ab').value;p.m=$('am').checked;$('vz').textContent=p.z.toFixed(2)+'×';$('vb').textContent=p.b+'%';const t=document.querySelectorAll('.shot.has')[sel];if(t){t.replaceChild(thumb(p,sel),t.querySelector('canvas'))}sched()}
+['az','ax','ay','ab','am'].forEach(id=>$(id).addEventListener('input',adj));
+$('areset').onclick=()=>{const p=photos[sel];if(!p)return;Object.assign(p,{z:1,x:0,y:0,b:100,m:false});render()};
+function mv(d){const j=sel+d;if(j<0||j>=photos.length)return;[photos[sel],photos[j]]=[photos[j],photos[sel]];sel=j;render()}
+$('mleft').onclick=()=>mv(-1);$('mright').onclick=()=>mv(1);
+$('num').onchange=()=>{max=+$('num').value;if(photos.length>max){photos.length=max;say('Trimmed to '+max+' photos.')}sel=Math.min(sel,photos.length-1);render()};
+
+/* ---------- layouts ---------- */
+function plan(mode,n){const hd=170,ft=150,L=[];let W=700,H;
+ if(mode==='strip'||mode==='film'){const pw=n>4?400:550,ph=n>4?250:340,st=ph+70;for(let i=0;i<n;i++)L.push({x:(W-pw)/2,y:hd+i*st,w:pw,h:ph,r:0,bt:0});H=hd+n*st+ft-20}
+ else if(mode==='double'||mode==='grid'){W=1000;const ch=mode==='grid'?420:300,st=ch+40,rows=Math.ceil(n/2);for(let i=0;i<n;i++)L.push({x:60+(i%2)*460,y:hd+Math.floor(i/2)*st,w:420,h:ch,r:0,bt:0});H=hd+rows*st+ft-20}
+ else if(mode==='wide'){const cols=n>4?4:n,rows=Math.ceil(n/cols);W=cols*400+80;for(let i=0;i<n;i++)L.push({x:60+(i%cols)*400,y:hd+Math.floor(i/cols)*360,w:360,h:300,r:0,bt:0});H=hd+rows*360+ft-20}
+ else if(mode==='postcard'){const st=n>4?260:350,pw=n>4?420:460,ph=n>4?300:330;for(let i=0;i<n;i++)L.push({x:(W-pw)/2+(i%2?25:0),y:hd+i*st,w:pw,h:ph,r:i%2?.025:-.025,bt:43});H=hd+n*st+ft+40}
+ else if(mode==='polaroid'){W=1000;const rows=Math.ceil(n/2);for(let i=0;i<n;i++)L.push({x:80+(i%2)*440,y:hd+20+Math.floor(i/2)*500,w:380,h:380,r:Math.sin(i*2.3)*.06,bt:60});H=hd+rows*500+ft}
+ else{W=1000;L.push({x:60,y:hd,w:880,h:520,r:0,bt:0});const cols=n>4?4:3,cw=(880-(cols-1)*20)/cols,ch=cw*.75,rows=Math.ceil((n-1)/cols);for(let i=1;i<n;i++)L.push({x:60+((i-1)%cols)*(cw+20),y:hd+560+Math.floor((i-1)/cols)*(ch+20),w:cw,h:ch,r:0,bt:0});H=hd+560+rows*(ch+20)+ft-20}
+ return{W,H,L}}
+function seed(a){return()=>(a=(a*16807)%2147483647)/2147483647}
+
+/* ---------- design ---------- */
+function design(tc){if(!tc)raf=0;if(!tc&&!photos.length){$('previewwrap').innerHTML='<div class="empty">Your photobooth design appears here.<br>Take or upload at least one photo ✳</div>';artwork=null;$('pdf').disabled=$('png').disabled=true;return}
+ const ti=+$('theme').value,[,bg,ink,accent,pat]=themes[ti],mode=$('layout').value,caption=$('caption').value.trim(),{W,H,L}=plan(mode,tc?max:photos.length),c=tc||document.createElement('canvas'),ctx=c.getContext('2d');c.width=W;c.height=H;
+ ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ ctx.save();ctx.globalAlpha=.18;ctx.fillStyle=ctx.strokeStyle=accent;
+ if(pat==1){for(let y=20;y<H;y+=36)for(let x=20+(y/36%2?18:0);x<W;x+=36){ctx.beginPath();ctx.arc(x,y,4,0,7);ctx.fill()}}
+ else if(pat==2){ctx.lineWidth=10;for(let k=-H;k<W;k+=48){ctx.beginPath();ctx.moveTo(k,0);ctx.lineTo(k+H,H);ctx.stroke()}}
+ else if(pat==5){const r=seed(7);for(let i=0;i<110;i++){ctx.save();ctx.translate(r()*W,r()*H);ctx.rotate(r()*6);ctx.fillRect(0,0,10+r()*14,5+r()*6);ctx.restore()}}
+ ctx.restore();
+ if(pat>=6){const r=seed(11);ctx.save();
+ if(pat==6){ctx.globalAlpha=.55;ctx.fillStyle=accent;for(let i=0;i<120;i++){ctx.beginPath();ctx.arc(r()*W,r()*H,1.5+r()*4.5,0,7);ctx.fill()}ctx.font='28px Arial';for(let i=0;i<22;i++)ctx.fillText('✻',r()*W,r()*H)}
+ if(pat==7){ctx.beginPath();ctx.rect(0,0,W,H);ctx.rect(30,30,W-60,H-60);ctx.clip('evenodd');ctx.strokeStyle=accent;ctx.lineWidth=16;for(let k=-H;k<W+H;k+=44){ctx.beginPath();ctx.moveTo(k,0);ctx.lineTo(k+H,H);ctx.stroke()}}
+ if(pat==8){const cols=['#e63946','#f4c430','#2a9d5c','#4aa3d8'];[[14,1],[H-20,-1]].forEach(([y0,d])=>{const f=x=>y0+d*Math.abs(Math.sin(x/92*Math.PI))*14;ctx.strokeStyle=ink;ctx.globalAlpha=.6;ctx.lineWidth=2;ctx.beginPath();for(let x=0;x<=W;x+=4)x?ctx.lineTo(x,f(x)):ctx.moveTo(x,f(x));ctx.stroke();ctx.globalAlpha=1;for(let x=23,i=0;x<W;x+=46,i++){ctx.fillStyle=cols[i%4];ctx.beginPath();ctx.arc(x,f(x)+10,8,0,7);ctx.fill()}})}
+ if(pat==9){ctx.globalAlpha=.6;ctx.fillStyle=accent;for(let i=0;i<40;i++){const x=r()*W,y=r()*H,R=5+r()*11;ctx.beginPath();for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,q=k%2?R*.45:R;ctx.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}ctx.fill()}}
+ if(pat==10){[[0,0,0],[W,0,1.57],[W,H,3.14],[0,H,4.71]].forEach(([x,y,a])=>{ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.fillStyle='#2f7d4a';[.3,.9].forEach(t=>{ctx.save();ctx.rotate(t);ctx.beginPath();ctx.ellipse(70,0,55,17,0,0,7);ctx.fill();ctx.restore()});ctx.fillStyle='#d62839';[[40,30],[58,44],[46,52]].forEach(([bx,by])=>{ctx.beginPath();ctx.arc(bx,by,9,0,7);ctx.fill()});ctx.restore()})}
+ ctx.restore()}
+ ctx.textAlign='center';ctx.strokeStyle=accent;if(pat==3){ctx.lineWidth=5;ctx.strokeRect(24,24,W-48,H-48)}if(pat==4){ctx.lineWidth=2;ctx.strokeRect(14,14,W-28,H-28);ctx.lineWidth=4;ctx.strokeRect(30,30,W-60,H-60)}
+ if(mode==='film'){const l=L[0],bw=l.w+90,bx=(W-bw)/2;ctx.fillStyle='#141110';ctx.fillRect(bx,hd(),bw,H-hd()-110);ctx.fillStyle=bg;for(let y=hd()+14;y<H-130;y+=34){ctx.fillRect(bx+14,y,16,20);ctx.fillRect(bx+bw-30,y,16,20)}}
+ function hd(){return 150}
+ ctx.textAlign='center';ctx.fillStyle=ink;ctx.font='bold 34px Georgia';ctx.fillText(ti<XN?'🎄 FLASHFRAME 🎄':'FLASHFRAME',W/2,75);ctx.fillStyle=accent;ctx.font='italic 25px Georgia';{const t=caption||(ti<XN?'Merry Christmas!':'little moments, forever');ctx.fillText(t,W/2,120)};
+ L.forEach((l,i)=>{ctx.save();ctx.translate(l.x+l.w/2,l.y+l.h/2);ctx.rotate(l.r);if(l.r||mode==='polaroid'){ctx.shadowColor='rgba(0,0,0,.25)';ctx.shadowBlur=14;ctx.shadowOffsetY=4}ctx.fillStyle='#fff';ctx.fillRect(-l.w/2-12,-l.h/2-12,l.w+24,l.h+24+l.bt);ctx.shadowColor='transparent';photos[i]?draw(ctx,photos[i],-l.w/2,-l.h/2,l.w,l.h):tc&&slot(ctx,i,-l.w/2,-l.h/2,l.w,l.h);ctx.restore()});
+ ctx.fillStyle=ink;ctx.font='18px Arial';{const t=fmt();ctx.fillText(t,W/2,H-75)};ctx.fillStyle=accent;ctx.font='13px Arial';ctx.fillText('A KEEPSAKE FROM YOUR FLASHFRAME BOOTH',W/2,H-43);
+ if(tc)return;artwork=c;$('previewwrap').innerHTML='';$('previewwrap').append(c);$('pdf').disabled=$('png').disabled=false}
+function sched(){if(!raf)raf=requestAnimationFrame(design)}
+
+/* ---------- export ---------- */
+$('pdf').onclick=()=>{if(!artwork)return;try{const{jsPDF}=window.jspdf,p=new jsPDF({orientation:artwork.width>artwork.height?'landscape':'portrait',unit:'mm',format:'a4'}),pw=p.internal.pageSize.getWidth(),ph=p.internal.pageSize.getHeight(),s=Math.min((pw-20)/artwork.width,(ph-20)/artwork.height),w=artwork.width*s,h=artwork.height*s;p.addImage(artwork.toDataURL('image/jpeg',.95),'JPEG',(pw-w)/2,(ph-h)/2,w,h);p.save('flashframe-photobooth.pdf');say('PDF exported!')}catch(e){say('PDF export failed. Check your internet connection.')}};
+$('png').onclick=()=>{if(!artwork)return;const a=document.createElement('a');a.href=artwork.toDataURL('image/png');a.download='flashframe-photobooth.png';a.click()};
+/* ---------- Auto booth: countdown + pose prompts, shoots every photo for you ---------- */
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function beep(f,d=.1){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.08;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+function cdShow(n){$('cd').style.display='flex';const b=$('cdn');b.textContent=n;b.style.animation='none';b.offsetWidth;b.style.animation='pop .5s ease-out'}
+async function runAuto(){if(auto){auto=false;return}if(!stream)return;auto=true;$('abtn').textContent='■ Cancel';$('capture').disabled=true;if(photos.length>=max){photos.length=0;sel=-1;render()}const t=+$('timer').value;
+ while(auto&&stream&&photos.length<max){for(let k=t;k>0&&auto&&stream;k--){cdShow(k);beep(520);await wait(1000)}if(!auto||!stream)break;$('cd').style.display='none';beep(900,.15);await shoot();await wait(900)}
+ const done=photos.length>=max;$('cd').style.display='none';$('abtn').textContent='▶ Auto booth';if(stream)$('capture').disabled=false;say(done?'Auto booth finished! Tap a snapshot to fine-tune it.':'Auto booth cancelled.');auto=false}
+$('abtn').onclick=runAuto;
+$('clear').onclick=()=>{photos.length=0;sel=-1;artwork=null;stop();render();say('Session cleared.')};
+['theme','layout','caption'].forEach(id=>$(id).addEventListener('input',sched));$('layout').addEventListener('input',render);
+window.addEventListener('beforeunload',stop);render();
+})();
+</script></body></html>
